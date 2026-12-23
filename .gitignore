@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+memory.json
+hf_cache/
+screenshots/
+tmp/
+voices/
+*.pyc
+.env

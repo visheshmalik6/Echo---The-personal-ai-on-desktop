@@ -1,0 +1,769 @@
+REQUEST:
+a robot
+
+PLAN:
+base_plate  
+- shape: box  
+- size: 0.5 x 0.5 x 0.05  
+- color: [0.2, 0.2, 0.2], glows: false  
+- attach: ground  
+
+chassis  
+- shape: box  
+- size: 0.4 x 0.3 x 0.2  
+- color: [0.1, 0.1, 0.1], glows: false  
+- attach: on base_plate  
+
+arm_base  
+- shape: box  
+- size: 0.15 x 0.1 x 0.05  
+- color: [0.3, 0.3, 0.3], glows: false  
+- attach: on chassis  
+
+arm_upper  
+- shape: cylinder  
+- size: 0.05 x 0.15  
+- color: [0.4, 0.4, 0.4], glows: false  
+- attach: on arm_base  
+
+arm_lower  
+- shape: cylinder  
+- size: 0.05 x 0.1  
+- color: [0.5, 0.5, 0.5], glows: false  
+- attach: on arm_upper  
+
+gripper_left  
+- shape: box  
+- size: 0.05 x 0.05 x 0.05  
+- color: [0.6, 0.6, 0.6], glows: false  
+- attach: side of arm_lower  
+
+gripper_right  
+- shape: box  
+- size: 0.05 x 0.05 x 0.05  
+- color: [0.6, 0.6, 0.6], glows: false  
+- attach: side of arm_lower  
+
+head  
+- shape: box  
+- size: 0.15 x 0.1 x 0.1  
+- color: [0.7, 0.7, 0.7], glows: false  
+- attach: on chassis  
+
+sensor_ring  
+- shape: ring  
+- size: 0.05 diameter, 0.02 width  
+- color: [1, 1, 1], glows: true  
+- attach: ring around head  
+
+camera  
+- shape: box  
+- size: 0.03 x 0.03 x 0.03  
+- color: [1, 1, 1], glows: true  
+- attach: on sensor_ring  
+
+wheel_left  
+- shape: cylinder  
+- size: 0.05 x 0.05  
+- color: [0.8, 0.8, 0.8], glows: false  
+- attach: side of chassis  
+
+wheel_right  
+- shape: cylinder  
+- size: 0.05 x 0.05  
+- color: [0.8, 0.8, 0.8], glows: false  
+- attach: side of chassis  
+
+battery  
+- shape: box  
+- size: 0.05 x 0.05 x 0.05  
+- color: [0.5, 0.5, 0.5], glows: false  
+- attach: on chassis  
+
+control_panel  
+- shape: box  
+- size: 0.05 x 0.05 x 0.05  
+- color: [0.9, 0.9, 0.9], glows: false  
+- attach: on chassis  
+
+light_emitter  
+- shape: cylinder  
+- size: 0.02 x 0.05  
+- color: [1, 1, 1], glows: true  
+- attach: side of chassis
+
+RAW CODE:
+make_group("base_plate")
+add_box("base_plate", loc=(0, 0, 0), size=(0.5, 0.5, 0.05), color=(0.2, 0.2, 0.2), parent="base_plate")
+ground_on("base_plate")
+
+make_group("chassis")
+add_box("chassis", loc=(0, 0, 0.025), size=(0.4, 0.3, 0.2), color=(0.1, 0.1, 0.1), parent="chassis")
+stack_on("chassis", "base_plate")
+
+make_group("arm_base")
+add_box("arm_base", loc=(0, 0, 0.1), size=(0.15, 0.1, 0.05), color=(0.3, 0.3, 0.3), parent="arm_base")
+stack_on("arm_base", "chassis")
+
+make_group("arm_upper")
+add_cylinder("arm_upper", loc=(0, 0, 0.075), radius=0.025, height=0.15, color=(0.4, 0.4, 0.4), parent="arm_upper")
+stack_on("arm_upper", "arm_base")
+
+make_group("arm_lower")
+add_cylinder("arm_lower", loc=(0, 0, 0.075), radius=0.025, height=0.1, color=(0.5, 0.5, 0.5), parent="arm_lower")
+stack_on("arm_lower", "arm_upper")
+
+make_group("gripper_left")
+add_box("gripper_left", loc=(-0.025, 0, 0.05), size=(0.05, 0.05, 0.05), color=(0.6, 0.6, 0.6), parent="gripper_left")
+stack_on("gripper_left", "arm_lower", center=False)
+
+make_group("gripper_right")
+add_box("gripper_right", loc=(0.025, 0, 0.05), size=(0.05, 0.05, 0.05), color=(0.6, 0.6, 0.6), parent="gripper_right")
+stack_on("gripper_right", "arm_lower", center=False)
+
+make_group("head")
+add_box("head", loc=(0, 0, 0.15), size=(0.15, 0.1, 0.1), color=(0.7, 0.7, 0.7), parent="head")
+stack_on("head", "chassis")
+
+make_group("sensor_ring")
+add_ring("sensor_ring", loc=(0, 0, 0.05), major_radius=0.025, minor_radius=0.01, color=(1, 1, 1), parent="sensor_ring")
+place_ring_around("sensor_ring", "head", count=8)
+
+make_group("camera")
+add_box("camera", loc=(0, 0, 0.025), size=(0.03, 0.03, 0.03), color=(1, 1, 1), parent="camera")
+stack_on("camera", "sensor_ring")
+
+make_group("wheel_left")
+add_cylinder("wheel_left", loc=(-0.1, 0, 0.1), radius=0.025, height=0.05, color=(0.8, 0.8, 0.8), parent="wheel_left")
+stack_on("wheel_left", "chassis", center=False)
+
+make_group("wheel_right")
+add_cylinder("wheel_right", loc=(0.1, 0, 0.1), radius=0.025, height=0.05, color=(0.8, 0.8, 0.8), parent="wheel_right")
+stack_on("wheel_right", "chassis", center=False)
+
+make_group("battery")
+add_box("battery", loc=(0, 0, 0.15), size=(0.05, 0.05, 0.05), color=(0.5, 0.5, 0.5), parent="battery")
+stack_on("battery", "chassis")
+
+make_group("control_panel")
+add_box("control_panel", loc=(0, 0, 0.15), size=(0.05, 0.05, 0.05), color=(0.9, 0.9, 0.9), parent="control_panel")
+
+SCENE:
+[
+  {
+    "name": "base_plate",
+    "type": "empty",
+    "center": [
+      0.0,
+      0.0,
+      0.03
+    ],
+    "size": [
+      0.5,
+      0.5,
+      0.05
+    ]
+  },
+  {
+    "name": "base_plate.001",
+    "type": "mesh",
+    "center": [
+      0.0,
+      0.0,
+      0.03
+    ],
+    "size": [
+      0.5,
+      0.5,
+      0.05
+    ],
+    "parent": "base_plate",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "chassis",
+    "type": "empty",
+    "center": [
+      0.0,
+      0.0,
+      0.14
+    ],
+    "size": [
+      0.4,
+      0.3,
+      0.2
+    ]
+  },
+  {
+    "name": "chassis.001",
+    "type": "mesh",
+    "center": [
+      0.0,
+      0.0,
+      0.14
+    ],
+    "size": [
+      0.4,
+      0.3,
+      0.2
+    ],
+    "parent": "chassis",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "arm_base",
+    "type": "empty",
+    "center": [
+      0.0,
+      0.0,
+      0.25
+    ],
+    "size": [
+      0.15,
+      0.1,
+      0.05
+    ]
+  },
+  {
+    "name": "arm_base.001",
+    "type": "mesh",
+    "center": [
+      0.0,
+      0.0,
+      0.25
+    ],
+    "size": [
+      0.15,
+      0.1,
+      0.05
+    ],
+    "parent": "arm_base",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "arm_upper",
+    "type": "empty",
+    "center": [
+      0.0,
+      0.0,
+      0.35
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.15
+    ]
+  },
+  {
+    "name": "arm_upper.001",
+    "type": "mesh",
+    "center": [
+      0.0,
+      0.0,
+      0.35
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.15
+    ],
+    "parent": "arm_upper",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "arm_lower",
+    "type": "empty",
+    "center": [
+      0.0,
+      0.0,
+      0.46
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.1
+    ]
+  },
+  {
+    "name": "arm_lower.001",
+    "type": "mesh",
+    "center": [
+      0.0,
+      0.0,
+      0.46
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.1
+    ],
+    "parent": "arm_lower",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "gripper_left",
+    "type": "empty",
+    "center": [
+      -0.03,
+      0.0,
+      0.53
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ]
+  },
+  {
+    "name": "gripper_left.001",
+    "type": "mesh",
+    "center": [
+      -0.03,
+      0.0,
+      0.53
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "parent": "gripper_left",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "gripper_right",
+    "type": "empty",
+    "center": [
+      0.03,
+      0.0,
+      0.53
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ]
+  },
+  {
+    "name": "gripper_right.001",
+    "type": "mesh",
+    "center": [
+      0.03,
+      0.0,
+      0.53
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "parent": "gripper_right",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "head",
+    "type": "empty",
+    "center": [
+      0.0,
+      0.0,
+      0.28
+    ],
+    "size": [
+      0.15,
+      0.1,
+      0.1
+    ]
+  },
+  {
+    "name": "head.001",
+    "type": "mesh",
+    "center": [
+      0.0,
+      0.0,
+      0.28
+    ],
+    "size": [
+      0.15,
+      0.1,
+      0.1
+    ],
+    "parent": "head",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "sensor_ring",
+    "type": "empty",
+    "center": [
+      0.0,
+      0.0,
+      0.24
+    ],
+    "size": [
+      0.27,
+      0.27,
+      0.02
+    ]
+  },
+  {
+    "name": "sensor_ring.001",
+    "type": "mesh",
+    "center": [
+      0.1,
+      0.0,
+      0.24
+    ],
+    "size": [
+      0.07,
+      0.07,
+      0.02
+    ],
+    "parent": "sensor_ring",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "sensor_ring.002",
+    "type": "mesh",
+    "center": [
+      0.07,
+      0.07,
+      0.24
+    ],
+    "size": [
+      0.07,
+      0.07,
+      0.02
+    ],
+    "parent": "sensor_ring",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "sensor_ring.003",
+    "type": "mesh",
+    "center": [
+      0.0,
+      0.1,
+      0.24
+    ],
+    "size": [
+      0.07,
+      0.07,
+      0.02
+    ],
+    "parent": "sensor_ring",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "sensor_ring.004",
+    "type": "mesh",
+    "center": [
+      -0.07,
+      0.07,
+      0.24
+    ],
+    "size": [
+      0.07,
+      0.07,
+      0.02
+    ],
+    "parent": "sensor_ring",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "sensor_ring.005",
+    "type": "mesh",
+    "center": [
+      -0.1,
+      0.0,
+      0.24
+    ],
+    "size": [
+      0.07,
+      0.07,
+      0.02
+    ],
+    "parent": "sensor_ring",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "sensor_ring.006",
+    "type": "mesh",
+    "center": [
+      -0.07,
+      -0.07,
+      0.24
+    ],
+    "size": [
+      0.07,
+      0.07,
+      0.02
+    ],
+    "parent": "sensor_ring",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "sensor_ring.007",
+    "type": "mesh",
+    "center": [
+      0.0,
+      -0.1,
+      0.24
+    ],
+    "size": [
+      0.07,
+      0.07,
+      0.02
+    ],
+    "parent": "sensor_ring",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "sensor_ring.008",
+    "type": "mesh",
+    "center": [
+      0.07,
+      -0.07,
+      0.24
+    ],
+    "size": [
+      0.07,
+      0.07,
+      0.02
+    ],
+    "parent": "sensor_ring",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "camera",
+    "type": "empty",
+    "center": [
+      0.07,
+      -0.07,
+      0.25
+    ],
+    "size": [
+      0.03,
+      0.03,
+      0.03
+    ]
+  },
+  {
+    "name": "camera.001",
+    "type": "mesh",
+    "center": [
+      0.07,
+      -0.07,
+      0.25
+    ],
+    "size": [
+      0.03,
+      0.03,
+      0.03
+    ],
+    "parent": "camera",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "wheel_left",
+    "type": "empty",
+    "center": [
+      -0.1,
+      0.0,
+      0.25
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ]
+  },
+  {
+    "name": "wheel_left.001",
+    "type": "mesh",
+    "center": [
+      -0.1,
+      0.0,
+      0.25
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "parent": "wheel_left",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "wheel_right",
+    "type": "empty",
+    "center": [
+      0.1,
+      0.0,
+      0.25
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ]
+  },
+  {
+    "name": "wheel_right.001",
+    "type": "mesh",
+    "center": [
+      0.1,
+      0.0,
+      0.25
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "parent": "wheel_right",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "battery",
+    "type": "empty",
+    "center": [
+      0.0,
+      0.0,
+      0.26
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ]
+  },
+  {
+    "name": "battery.001",
+    "type": "mesh",
+    "center": [
+      0.0,
+      0.0,
+      0.26
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "parent": "battery",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "name": "control_panel",
+    "type": "empty",
+    "center": [
+      0.0,
+      0.0,
+      0.15
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ]
+  },
+  {
+    "name": "control_panel.001",
+    "type": "mesh",
+    "center": [
+      0.0,
+      0.0,
+      0.15
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "parent": "control_panel",
+    "color": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  }
+]
